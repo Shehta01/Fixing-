@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Mohammed's Heart Debugger</title>
+    <style>
+        body { background-color: #1a1a1a; color: #00ff00; font-family: 'Courier New', monospace; text-align: center; padding-top: 50px; }
+        .console { background: #000; border: 2px solid #333; width: 80%; max-width: 500px; margin: 0 auto; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px #00ff0033; }
+        .error { color: #ff4444; margin: 10px 0; font-size: 14px; }
+        .success { color: #00ff00; margin: 10px 0; font-size: 14px; }
+        button { background: #00ff00; color: #000; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; margin-top: 20px; border-radius: 5px; }
+        button:hover { background: #00cc00; }
+        #final-msg { display: none; margin-top: 30px; animation: fadeIn 2s; }
+        .heart { font-size: 100px; color: #ff4444; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <h2>نظام قلب محمد 1.0.0</h2>
+    <div class="console" id="console">
+        <div class="error" id="err1">Error [01]: Hadeer.dll is missing!</div>
+        <div class="error" id="err2">Error [02]: Heartbeat not detected.</div>
+        <div class="error" id="err3">Error [03]: Joy.exe has crashed.</div>
+        <button onclick="fixNext()" id="fix-btn">إصلاح الخطأ التالي</button>
+    </div>
+
+    <div id="final-msg">
+        <div class="heart">❤️</div>
+        <h1 style="color: white;">تم إصلاح النظام بنجاح!</h1>
+        <p style="color: #ff4444; font-size: 20px;">النتيجة: محمد لا يمكنه العمل بدون هدير.</p>
+        <p style="color: #888;">Condition: Infinite Love Loop Activated.</p>
+    </div>
+
+    <script>
+        let currentError = 1;
+        function fixNext() {
+            if (currentError === 1) {
+                document.getElementById('err1').className = 'success';
+                document.getElementById('err1').innerHTML = '[✓] Hadeer.dll found and integrated.';
+            } else if (currentError === 2) {
+                document.getElementById('err2').className = 'success';
+                document.getElementById('err2').innerHTML = '[✓] Heartbeat stable: 120bpm (Reason: Hadeer).';
+            } else if (currentError === 3) {
+                document.getElementById('err3').className = 'success';
+                document.getElementById('err3').innerHTML = '[✓] Joy.exe is running perfectly.';
+                document.getElementById('fix-btn').style.display = 'none';
+                setTimeout(() => {
+                    document.getElementById('console').style.display = 'none';
+                    document.getElementById('final-msg').style.display = 'block';
+                }, 1000);
+            }
+            currentError++;
+        }
+    </script>
+</body>
+</html>
